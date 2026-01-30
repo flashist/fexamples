@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FConsole: Modern Pixi.js v8 Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <script type="module" src="/src/main.ts"></script>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+        <h1>Modern PixiJS v8 Foundation</h1>
+        <p class="subtitle">Next-Gen Tooling & Technical Implementation Preview of the Flashist Ecosystem</p>
+
+        <p class="instruction"
+            style="border-top: none; padding-top: 0; margin-bottom: 16px; font-size: 13px; color: rgba(255, 255, 255, 0.8);">
+            <strong>MOVE</strong> to attract • <strong>CLICK</strong> to burst • <strong>HOVER</strong> to react
+        </p>
+
+        <div class="repo-links">
+            <a href="https://github.com/flashist/fconsole" target="_blank">@flashist/fconsole</a>
+            <span class="divider">•</span>
+            <a href="https://github.com/flashist/appframework" target="_blank">@flashist/appframework</a>
+            <span class="divider">•</span>
+            <a href="https://github.com/flashist/flibs" target="_blank">@flashist/flibs</a>
+        </div>
+
+        <div class="repo-links">
+            <a href="https://github.com/flashist/" target="_blank">Mark Dolbyrev</a>
+            <span class="divider">•</span>
+            <a href="https://github.com/flashist/" target="_blank">flashist.github.io</a>
+        </div>
+        <p class="instruction">
+            <strong>Vite</strong> • <strong>TypeScript</strong> • <strong>Native v8 WebGL/WebGPU</strong>
+        </p><br>
+    </div>
+
+    <style>
+        .ui-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+
+            padding: 20px 40px;
+            text-align: center;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            pointer-events: auto;
+
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+            transition: opacity 0.3s ease;
+            z-index: 100;
+        }
+
+        .ui-overlay:hover {
+            background: rgba(20, 20, 35, 0.8);
+        }
+
+        h1 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            margin: 0 0 16px 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .repo-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .repo-links a {
+            color: #4da6ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .repo-links a:hover {
+            color: #80c1ff;
+            text-decoration: underline;
+        }
+
+        .divider {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .instruction {
+            margin: 0;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 12px;
+        }
+
+        strong {
+            color: #fff;
+        }
+    </style>
+</body>
+
+</html>

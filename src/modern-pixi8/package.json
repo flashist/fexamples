@@ -1,0 +1,22 @@
+{
+  "name": "modern-pixi8-demo",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pixi.js": "^8.15.0",
+    "@flashist/fconsole": "^0.0.102",
+    "@flashist/flibs": "^0.0.385",
+    "gsap": "^3.12.0",
+    "howler": "^2.2.0",
+    "eventemitter3": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.0"
+  }
+}

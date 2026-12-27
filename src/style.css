@@ -1,0 +1,8 @@
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #edf4fc; background: #08121c; }
+body { max-width: 800px; margin: 6vh auto; padding: 0 16px; }
+h1 { font-size: clamp(24px, 5vw, 38px); letter-spacing: -.035em; margin: 12px 0 22px; }
+a { color: #78e5da; text-underline-offset: 4px; }
+nav a { display: block; padding: 18px 0; border-top: 1px solid #2a4056; font-size: 20px; }
+p { color: #b1c8da; }
+output { float: right; font-variant-numeric: tabular-nums; color: #ffbb72; }
+canvas { display: block; width: 100% !important; height: auto !important; border-radius: 8px; }

@@ -1,22 +1,19 @@
-﻿<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>FConsole: pixi native</title>
-
-    <!-- Libs -->
-    <script src="node_modules/es6-promise/dist/es6-promise.min.js"></script>
-    <script src="node_modules/systemjs/dist/system.js"></script>
-    <script src="node_modules/typescript/lib/typescript.js"></script>
-    <!--Pixi-->
-    <script src="node_modules/pixi.js/bin/pixi.js"></script>
-
-    <!--Initialization-->
-    <script src="src/fconsole/pixi-native/config.js"></script>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FConsole with native PixiJS objects</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="icon" href="data:,">
 </head>
-<body>
-
+<body data-mode="native">
+    <output>Loading…</output>
+    <a href="./">← Examples</a>
+    <h1>FConsole with native PixiJS objects</h1>
+    <main>
+        <p>Select <b>DL</b> and hover over a swimmer to inspect it. Press <kbd>`</kbd> to toggle the console.</p>
+    </main>
+    <script type="module" src="./src/index.ts"></script>
 </body>
 </html>

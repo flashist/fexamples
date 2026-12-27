@@ -1,35 +1,31 @@
 {
   "name": "fexamples",
   "version": "0.0.0",
-  "scripts": {
-    "lite": "lite-server",
-    "lite:silent": "lite-server --c bs-silent.json"
-  },
+  "private": true,
+  "type": "module",
   "license": "MIT",
-  "private": false,
   "repository": {
     "type": "git",
     "url": "https://github.com/flashist/fexamples"
   },
+  "scripts": {
+    "dev": "vite",
+    "lite": "vite --open",
+    "lite:silent": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node smoke.mjs"
+  },
   "dependencies": {
-    "es6-promise": "3.2.1",
-    "pixi.js": "^5.3.3",
-    "systemjs": "0.19.31",
-    "typescript": "^4.0.2",
-    "@flashist/fconsole": "0.0.75"
+    "@flashist/fconsole": "file:../fconsole/dist",
+    "@flashist/fcore": "^0.0.190",
+    "@flashist/flibs": "file:../flibs/dist",
+    "gsap": "^3.15.1",
+    "pixi.js": "^8.24.0"
   },
   "devDependencies": {
-    "glob": "7.1.x",
-    "gulp": "3.9.x",
-    "gulp-map": "0.0.x",
-    "gulp-shell": "0.5.x",
-    "lite-server": "2.x",
-    "path": "0.12.x",
-    "require-dir": "0.3.x",
-    "rimraf": "2.5.x",
-    "run-sequence": "1.2.x",
-    "webpack": "2.4.x",
-    "webpack-stream": "3.2.x",
-    "yargs": "5.0.x"
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

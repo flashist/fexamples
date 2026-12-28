@@ -14,11 +14,13 @@
     "lite:silent": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "npm run build && node smoke.mjs"
+    "test": "npm run build && node smoke.mjs",
+    "size": "node scripts/measure-js.mjs",
+    "test:integration": "bash scripts/integration.sh"
   },
   "dependencies": {
     "@flashist/fconsole": "file:../fconsole/dist",
-    "@flashist/fcore": "^0.0.190",
+    "@flashist/fcore": "file:../fcore/dist",
     "@flashist/flibs": "file:../flibs/dist",
     "gsap": "^3.15.1",
     "pixi.js": "^8.24.0"

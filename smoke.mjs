@@ -50,6 +50,23 @@ try {
                 const containsLabel = node => node.visible && (node.text?.includes('Swimmer 25') || node.children.some(containsLabel));
                 return containsLabel(FC.displayListView.view);
             }, null, { timeout: 3000 });
+            const released = await page.evaluate(async replaceApp => {
+                const { FC, app } = await window.example;
+                const { view, displayListView, tooltipManager } = FC;
+                const before = app.ticker.count;
+                // FApp.instance can change before the owner tears down its console.
+                const replacement = replaceApp ? new app.constructor() : null;
+                if (replacement) await replacement.init({ width: 32, height: 32 });
+                const afterHandover = app.ticker.count;
+                FC.destruction();
+                FC.destruction();
+                replacement?.destroy();
+                return [!!FC.root, view.isDisposed, displayListView.isDisposed,
+                    tooltipManager.isDisposed, before - afterHandover, afterHandover - app.ticker.count, app.stage.destroyed];
+            }, file.includes('native'));
+            assert.deepEqual(released, [false, true, true, true, file.includes('native') ? 1 : 0, 4, false]);
+            await page.keyboard.press('Backquote');
+            assert.equal(await page.evaluate(async () => (await window.example).FC.visible), false);
         }
         assert.deepEqual(errors, []);
         console.log('PASS', file);

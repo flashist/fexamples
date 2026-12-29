@@ -24,6 +24,31 @@ try {
             return [asset.status, asset.progress, school.children.length, sprite.x !== before];
         });
         assert.deepEqual(state, ['COMPLETE', 1, 36, true]);
+        const lifecycle = await page.evaluate(async () => {
+            const { app, Container, FContainer } = await window.example;
+            let releases = 0;
+            class View extends FContainer {
+                tick() {}
+                addListeners() { super.addListeners(); app.ticker.add(this.tick, this); }
+                removeListeners() { app.ticker.remove(this.tick, this); super.removeListeners(); }
+                onDestroy() { releases++; }
+            }
+            const root = new FContainer(), wrapper = new Container(), view = new View();
+            const baseline = app.ticker.count;
+            root.addChild(wrapper);
+            wrapper.addChild(view);
+            for (let i = 0; i < 10; i++) {
+                app.stage.addChild(root);
+                if (view.stage !== app.stage || app.ticker.count !== baseline + 1) return false;
+                root.removeFromParent();
+                if (view.stage || app.ticker.count !== baseline) return false;
+            }
+            app.stage.addChild(root);
+            root.destruction();
+            view.destroy();
+            return releases === 1 && view.destroyed && app.ticker.count === baseline;
+        });
+        assert.equal(lifecycle, true, 'stage or ticker leaked across moves');
         const canvas = page.locator('canvas');
         const withConsole = file.includes('fconsole');
         if (withConsole) {

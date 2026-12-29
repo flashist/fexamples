@@ -65,7 +65,7 @@ async function start() {
         FC.visible = true;
     }
     status.textContent = 'PixiJS ' + VERSION;
-    return { app, asset, school, FC };
+    return { app, asset, school, FC, Container, FContainer };
 }
 
 const ready = start();
